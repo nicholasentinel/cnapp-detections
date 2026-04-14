@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: root-nginx-container
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-root-container
+  template:
+    metadata:
+      labels:
+        app: test-root-container
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        securityContext:
+          runAsUser: 0
+          runAsNonRoot: false
